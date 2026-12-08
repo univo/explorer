@@ -31,12 +31,6 @@
 		"not_found_handling": "single-page-application",
 		"run_worker_first": ["/api/*", "/rsc/*", "/_serverFn/*"]
 	},
-	"r2_buckets": [
-		{
-			"binding": "BUCKET",
-			"bucket_name": "explorer-production"
-		}
-	],
 	"hyperdrive": [
 		{
 			"binding": "PG",
@@ -53,13 +47,6 @@
 				"custom_domain": true,
 				"pattern": "explorer.univo.app"
 			},
-			"r2_buckets": [
-				{
-					"remote": true,
-					"binding": "BUCKET",
-					"bucket_name": "explorer-production"
-				}
-			],
 			"hyperdrive": [
 				{
 					"binding": "PG",

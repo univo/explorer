@@ -1,7 +1,8 @@
+import { Client } from "pg";
 import { defineIndexer } from "univo";
 import { env } from "cloudflare:workers";
 import { defineStorage } from "univo/metadata";
-import { r2 } from "univo/metadata/adapters/r2-binding";
+import { postgres } from "univo/metadata/adapters/postgres";
 
 import { getNode } from "./helpers";
 
@@ -96,8 +97,16 @@ export const indexer = defineIndexer({
 	quiet: false,
 
 	metadataStorage: defineStorage({
-		adapter: r2({
-			binding: env.BUCKET,
+		adapter: postgres({
+			client: async () => {
+				const client = new Client({
+					connectionString: env.PG.connectionString,
+				});
+
+				await client.connect();
+
+				return client;
+			},
 		}),
 	}),
 
